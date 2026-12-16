@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setEditModal, setFlag } from "../redux/user.slice";
 import "tailwindcss/tailwind.css";
-import axios from "axios";
+import api from "../auth/apiClient"
 
 function Edit() {
   let dispatch = useDispatch();
@@ -50,10 +50,7 @@ function Edit() {
       description: description.current.value,
     };
     try {
-      await axios.patch(
-        `https://users-data-bynry.vercel.app/users/${selectedUser._id}`,
-        userObj
-      );
+      await api.patch(`/users/${selectedUser._id}`, userObj);
     } catch (error) {
       console.error("Error:", error);
     }
@@ -62,7 +59,7 @@ function Edit() {
   };
   const deleteUser = async () => {
     try {
-      await axios.delete(`https://users-data-bynry.vercel.app/delete/${selectedUser._id}`);
+      await api.delete(`/delete/${selectedUser._id}`);
     } catch (error) {
       console.error("Error:", error);
     }

@@ -78,8 +78,9 @@ function Members() {
                   onChange={handleChange}
                 />
                 <button
+                  type="button"
                   className="button has-text-weight-bold font-color-primary"
-                  onClick={handleChange}
+                  onClick={() => setInput("")}
                 >
                   clear
                 </button>
@@ -91,7 +92,7 @@ function Members() {
               <div className="row" key={index}>
                 <div className="columns changeRow">
                   {row.map((user) => (
-                    <div className="column one-third" key={user.id}>
+                    <div className="column is-one-third" key={user.id}>
                       <div className="card">
                         <div className="card-content">
                           <div className="media">

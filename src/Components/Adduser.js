@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setAddUserModal, setFlag } from "../redux/user.slice";
 // import { useLoadScript, Autocomplete } from "@react-google-maps/api";
 import "tailwindcss/tailwind.css";
-import axios from "axios";
+import api from "../auth/apiClient";
 
 function Adduser() {
   let dispatch = useDispatch();
@@ -55,7 +55,7 @@ function Adduser() {
     }
     else{
     try {
-      await axios.post("https://users-data-bynry.vercel.app/newUser", userObj);
+      await api.post('/newUser', userObj);
       setMessage(false);
     } catch (error) {
       console.error("Error:", error);
