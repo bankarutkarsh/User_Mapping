@@ -23,14 +23,6 @@ import Edit from "./Edit";
 import MapModal from "./MapModal";
 
 function Admin() {
-  const chunckArray = (array, size) => {
-    let newArray = [];
-    for (let i = 0; i < array.length; i += size) {
-      newArray.push(array.slice(i, i + size));
-    }
-    return newArray;
-  };
-
   let dispatch = useDispatch();
   let { users, modal, editModal, addUserModal } = useSelector(
     (state) => state.userApp,

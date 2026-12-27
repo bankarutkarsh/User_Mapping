@@ -52,21 +52,21 @@ function Home() {
                 <div className='menu-list__main is-uppercase has-text-left'>
                   {isAdmin && (
                     <li>
-                      <a className={members ? 'subtitle is-7' : 'subtitle is-7 active'} onClick={() => dispatch(setMembers(false))}>
+                      <button type='button' className={members ? 'subtitle is-7' : 'subtitle is-7 active'} onClick={() => dispatch(setMembers(false))}>
                         <i className='fas fa-cubes' />
                         Dashboard
-                      </a>
+                      </button>
                     </li>
                   )}
                   <li>
-                    <a className={members ? 'subtitle is-7 active' : 'subtitle is-7'} onClick={() => dispatch(setMembers(true))}>
+                    <button type='button' className={members ? 'subtitle is-7 active' : 'subtitle is-7'} onClick={() => dispatch(setMembers(true))}>
                       <i className='fas fa-user' /> Members
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a className='subtitle is-7' onClick={() => instance.logoutRedirect({ account })}>
+                    <button type='button' className='subtitle is-7' onClick={() => instance.logoutRedirect({ account })}>
                       <i className='fas fa-user' /> Sign out
-                    </a>
+                    </button>
                   </li>
                 </div>
               </ul>

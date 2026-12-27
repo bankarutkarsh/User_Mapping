@@ -54,7 +54,11 @@ function Details() {
             {/* Modal body */}
             <form className="p-4 md:p-5">
               <div className="flex justify-center items-center mb-3">
-                <img className="rounded-full" src={selectedUser.photo} />
+                <img
+                  className="rounded-full"
+                  src={selectedUser.photo}
+                  alt={`${selectedUser.name.firstname} ${selectedUser.name.lastname}`}
+                />
               </div>
               <div className="grid gap-4 mb-4 grid-cols-2">
                 <div className="col-span-2">
