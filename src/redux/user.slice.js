@@ -8,16 +8,17 @@ const UserSlice = createSlice({
     user: null,
     members: true,
     addUserModal: false,
-    detailsModal:false,
+    detailsModal: false,
     editModal: false,
-    selectedUser:[],
-    flag: false
+    selectedUser: [],
+    me: null,
+    flag: false,
   },
   reducers: {
-    setDetailsModal(state, action){
+    setDetailsModal(state, action) {
       state.detailsModal = action.payload;
     },
-    setEditModal(state, action){
+    setEditModal(state, action) {
       state.editModal = action.payload;
     },
     setModal(state, action) {
@@ -32,13 +33,16 @@ const UserSlice = createSlice({
     setSelectedUser(state, action) {
       state.selectedUser = action.payload;
     },
-    setMembers(state,action){
+    setMembers(state, action) {
       state.members = action.payload;
     },
-    setAddUserModal(state,action){
+    setAddUserModal(state, action) {
       state.addUserModal = action.payload;
     },
-    setFlag(state,action){
+    setMe(state, action) {
+      state.me = action.payload;
+    },
+    setFlag(state, action) {
       state.flag = action.payload;
     },
   },
@@ -46,4 +50,15 @@ const UserSlice = createSlice({
 
 export default UserSlice;
 
-export const { setModal, setUsers, setUser, setFlag , setAddUserModal, setDetailsModal, setEditModal, setMembers, setSelectedUser } = UserSlice.actions;
+export const {
+  setModal,
+  setUsers,
+  setUser,
+  setFlag,
+  setAddUserModal,
+  setDetailsModal,
+  setEditModal,
+  setMembers,
+  setSelectedUser,
+  setMe,
+} = UserSlice.actions;

@@ -16,11 +16,10 @@ html {
 }
 
 body {
-  @media(min-height: $medium) {
-    height: 100%; 
-  }
+  min-height: 100vh;
   background: linear-gradient(to bottom right, #f5f2fd, #bfcbda);
 }
+
 .button{
   cursor: pointer;
   opacity: 0.8;
@@ -79,6 +78,7 @@ iframe{
 
 #app {
   font-family: $fontFamily;
+  min-height: 100vh;
   background: linear-gradient(to bottom right,#f5f2fd,#bfcbda);
   @extend .flex-center;
 }
@@ -88,8 +88,8 @@ iframe{
 }
 
 #app .containerBox,
-#app .columns {
-  height: 100%;
+#app .containerBox > .columns {
+  min-height: 100vh;
 }
 
 #app .menu {
@@ -131,20 +131,29 @@ iframe{
     padding-right: 0.9rem;
   }
 
-  a {
+  a,
+  button {
     color: $colorWhite;
     display: inline-flex;
     align-items: center;
     letter-spacing: 0.1rem;
     font-weight: 800;
     opacity: 0.6;
+    font-family: inherit;
+    text-align: left;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
   }
   
-  a.active {
+  a.active,
+  button.active {
     opacity: 1.0;
   }
   
-  a:hover {
+  a:hover,
+  button:hover {
     background-color: inherit;
     color: #FFF;
     opacity: 1.0;
@@ -328,7 +337,8 @@ iframe{
     font-size: 1.1rem !important;
   }
 
-  .menu-list__main li a {
+  .menu-list__main li a,
+  .menu-list__main li button {
     font-size: .60rem !important;
   }
 }
@@ -383,7 +393,8 @@ iframe{
     font-size: 1.1rem !important;
   }
 
-  .menu-list__main li a {
+  .menu-list__main li a,
+  .menu-list__main li button {
     font-size: .60rem !important;
   }
   

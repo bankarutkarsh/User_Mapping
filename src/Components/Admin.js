@@ -7,7 +7,13 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { useDispatch, useSelector } from "react-redux";
-import { setAddUserModal,setEditModal,setModal,setSelectedUser,setUser,} from "../redux/user.slice";
+import {
+  setAddUserModal,
+  setEditModal,
+  setModal,
+  setSelectedUser,
+  setUser,
+} from "../redux/user.slice";
 import { TablePagination } from "@mui/material";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import EditIcon from "@mui/icons-material/Edit";
@@ -17,31 +23,18 @@ import Edit from "./Edit";
 import MapModal from "./MapModal";
 
 function Admin() {
-  const chunckArray = (array, size) => {
-    let newArray = [];
-    for (let i = 0; i < array.length; i += size) {
-      newArray.push(array.slice(i, i + size));
-    }
-    return newArray;
-  };
-
-
-
   let dispatch = useDispatch();
   let { users, modal, editModal, addUserModal } = useSelector(
-    (state) => state.userApp
+    (state) => state.userApp,
   );
 
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(7);
-  let elem = chunckArray(users, rowsPerPage);
-  const [elements, setElements] = useState(elem[0]);
+  const pageRows = users.slice(page * rowsPerPage, (page + 1) * rowsPerPage);
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
-    setElements(elem[newPage]);
   };
-
   const handleChangeRowsPerPage = (event) => {
     setRowsPerPage(parseInt(event.target.value));
     setPage(0);
@@ -80,7 +73,7 @@ function Admin() {
                   </TableRow>
                 </TableHead>
                 <TableBody className="tablbody">
-                  {elements.map((user) => (
+                  {pageRows.map((user) => (
                     <TableRow
                       key={user._id}
                       sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
