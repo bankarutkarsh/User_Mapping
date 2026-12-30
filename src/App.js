@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import './App.css';
 import AuthGate from './Components/AuthGate';
 
@@ -8,6 +9,7 @@ function App() {
           <Routes>
             <Route path='/' element = {<AuthGate />} />
           </Routes>
+          <SpeedInsights />
     </BrowserRouter>
   );
 }
